@@ -1,0 +1,999 @@
+:root {
+    --primary-color: #5d426f;
+    --light-bg: #d7c4e4;
+
+    /* dark mode text and background */
+    --primary-color-dark: #e9d7f5;
+    --dark-bg: #321845;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    transition: 0.3s;
+    /* for the sticky footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+main {
+    color: var(--primary-color);
+    background-image: url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    flex: 1;
+    /* makes the main area push the footer down */
+}
+
+.night-mode main {
+    color: white;
+    background-image: url('images/bg-dark.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.night-mode {
+    color: white;
+    background-color: var(--dark-bg);
+}
+
+
+/* --- header & navigation --- */
+
+header {
+    background-color: white;
+    color: var(--primary-color);
+    padding: 1rem 0;
+}
+
+.night-mode header {
+    background-color: var(--bg-dark);
+    color: white;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3%;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    color: rgb(158, 127, 169);
+    text-shadow: 0px 0px 10px var(--light-bg);
+}
+
+.night-mode ul li a:visited {
+    color: rgb(224, 184, 237);
+}
+
+.night-mode nav ul li a:hover {
+    color: rgb(175, 130, 193);
+    text-shadow: 0px 0px 10px rgb(224, 190, 235);
+}
+
+#night-mode-btn {
+    font-family: inherit;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 13px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bolder;
+}
+
+#night-mode-btn:hover {
+    background-color: rgb(230, 191, 232);
+    box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.323);
+    color: var(--primary-color);
+}
+
+.night-mode #night-mode-btn {
+    box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.1);
+    background-color: rgb(230, 191, 232);
+    color: var(--primary-color);
+}
+
+.night-mode #night-mode-btn:hover {
+    box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.323);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Homepage --- */
+.hero {
+    background-color: transparent;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 50px 30px;
+}
+
+.hero-image img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.btn-main {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-main:hover {
+    background-color: var(--primary-color-dark);
+    box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.323);
+    color: var(--primary-color);
+}
+
+.night-mode .btn-main {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.night-mode .btn-main:hover {
+    box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.095);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.features {
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.feature-card {
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+}
+
+.night-mode .feature-card {
+    background-color: var(--primary-color-dark);
+    color: var(--dark-bg);
+}
+
+.night-mode .features {
+    background-color: transparent;
+    color: white;
+}
+
+#footer-tag {
+    text-align: center;
+    padding: 20px;
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.night-mode #footer-tag {
+    background-color: var(--bg-dark);
+    color: white;
+}
+
+/* --- Gallery --- */
+.hero-gallery {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-gallery h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero-gallery p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-radius: 1em;
+    padding: 20px 40px;
+    margin: 0 5% 0 5%;
+}
+
+.regions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+    gap: 25px;
+    padding: 20px 5%;
+}
+
+.region-card {
+    background: rgb(255, 255, 255);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+}
+
+.region-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--light-bg);
+}
+
+.region-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.card-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-info h3 {
+    margin: 0 0 10px 0;
+    color: var(--primary-color);
+}
+
+.card-info .category {
+    display: inline-block;
+    background-color: #f9f0ff;
+    color: var(--primary-color);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+#search-input,
+#region-filter {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    width: 250px;
+    background-color: #dbc7e3;
+    color: var(--dark-bg);
+}
+
+
+/* --- Night Mode Gallery --- */
+.night-mode .controls {
+    background-color: var(--dark-bg);
+}
+
+.night-mode .region-card {
+    background-color: var(--dark-bg);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.05);
+}
+
+.night-mode .card-info h3 {
+    color: white;
+}
+
+.night-mode .card-info p {
+    color: var(--primary-color-dark);
+}
+
+.night-mode .card-info .category {
+    background-color: rgba(247, 198, 255, 0.208);
+    color: var(--primary-color-dark);
+}
+
+.night-mode #search-input,
+.night-mode #region-filter {
+    background-color: #4f2c5c;
+    color: white;
+    border-color: #ffffff2b;
+}
+
+/* --- Details Page --- */
+.details-page-main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+}
+
+.details-card-large {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    max-width: 1200px;
+    width: 100%;
+}
+
+.details-main-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.details-card-content {
+    padding: 40px;
+}
+
+.category-badge {
+    background-color: #f9f0ff;
+    color: var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.details-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--dark-bg);
+    margin-bottom: 40px;
+}
+
+.activities-wrapper {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-top: 15px;
+}
+
+.activity-badge {
+    background-color: #f3e6f8 !important;
+    color: var(--primary-color) !important;
+    padding: 8px 18px !important;
+    border-radius: 50px !important;
+    font-weight: bold;
+    border: 1.5px solid #dcc4e6 !important;
+    display: inline-block !important;
+}
+
+
+.info-column ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.info-column ul li {
+    position: relative;
+    padding-right: 25px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.info-column ul li::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: var(--dark-bg);
+    font-size: 1.8rem;
+    line-height: 1;
+    top: -4px;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+}
+
+.info-list li {
+    position: relative;
+    padding-right: 25px;
+    margin-bottom: 10px;
+}
+
+.info-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    position: absolute;
+    right: 0;
+    font-size: 1.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: #f9f0ff;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.info-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid rgb(255, 255, 255);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.info-column ul {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    padding-right: 20px;
+}
+
+.mini-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 15px;
+}
+
+.mini-gallery img {
+    width: 100%;
+    flex: 1;
+    border-radius: 8px;
+    object-fit: cover;
+    height: 200px;
+    transition: transform 0.3s;
+
+}
+
+.mini-gallery img:hover {
+    transform: scale(1.02);
+    color: var(--primary-color);
+
+}
+
+/* --- Night Mode Details Card --- */
+.night-mode .details-card-large {
+    background-color: var(--dark-bg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.night-mode .details-description {
+    color: var(--light-bg);
+}
+
+.night-mode .info-grid {
+    background-color: var(--primary-color);
+}
+
+.night-mode .category-badge {
+    background-color: rgba(247, 198, 255, 0.208);
+    color: white;
+}
+
+.night-mode .info-title {
+    border-bottom-color: var(--dark-bg);
+    color: white;
+}
+
+.night-mode .activity-badge {
+    background-color: var(--primary-color) !important;
+    color: rgb(254, 211, 255) !important;
+    border-color: rgb(250, 210, 255) !important;
+}
+
+/* --- Admin Login --- */
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    background-color: #f0f0f0;
+}
+
+.login-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 420px;
+    overflow: hidden;
+}
+
+.login-box-header {
+    background: linear-gradient(135deg, var(--dark-bg), var(--primary-color));
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.login-box-body {
+    padding: 30px;
+}
+
+.login-box label {
+    display: block;
+    text-align: right;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background-color: var(--dark-bg);
+}
+
+.error-msg {
+    color: red;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* --- Night Mode Admin Login --- */
+.night-mode .login-box-header {
+    background: linear-gradient(135deg, var(--light-bg), white);
+    color: var(--dark-bg);
+}
+
+.night-mode .login-box button {
+    background-color: white;
+    color: var(--dark-bg);
+}
+
+.night-mode .login-box button:hover {
+    background-color: var(--light-bg);
+    color: var(--dark-bg);
+}
+
+.night-mode .login-box {
+    background-color: var(--dark-bg);
+    color: white;
+}
+
+.night-mode .login-box-body {
+    background-color: var(--dark-bg);
+
+}
+
+.night-mode .login-box label {
+    color: white;
+}
+
+.night-mode .login-box input {
+    background-color: #2a2a2a;
+    color: white;
+    border-color: #444;
+}
+
+/* --- Dashboard --- */
+.dashboard-main {
+    padding: 30px 5%;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px !important;
+    min-width: 180px;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: white !important;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+}
+
+.success-msg {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+    border: 1px solid #c3e6cb;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: block;
+}
+
+.alert-info-banner {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #bee5eb;
+    font-weight: bold;
+    text-align: center;
+}
+
+.dashboard-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-container h2 {
+    text-align: right;
+}
+
+.btn-view {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-view:hover {
+    background-color: #422f55;
+    color: white;
+}
+
+.btn-add {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.btn-add:hover {
+    background-color: var(--dark-bg);
+}
+
+.btn-logout {
+    background-color: #dc3545;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-logout:hover {
+    background-color: #b02a37;
+    color: white !important;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 12px;
+    border: 1px solid #dddddda4;
+    text-align: right;
+}
+
+.dashboard-table th {
+    color: var(--dark-bg);
+    background: linear-gradient(0deg, var(--primary-color-dark), rgba(203, 168, 214, 0.774));
+}
+
+.dashboard-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.btn-edit {
+    background-color: #2e8b57;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.btn-edit:hover {
+    background-color: #1a5534;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn-delete:hover {
+    background-color: #b02a37;
+}
+
+/* --- Night Mode Dashboard --- */
+.night-mode .btn-add:hover {
+    background-color: var(--light-bg);
+    color: var(--dark-bg);
+}
+
+.night-mode .dashboard-container {
+    background-color: var(--dark-bg);
+}
+
+.night-mode .dashboard-table th {
+    background: linear-gradient(0deg, var(--primary-color), #7e5b83);
+    color: white;
+}
+
+.night-mode .dashboard-table th,
+.night-mode .dashboard-table td {
+    padding: 12px;
+    border: 1px solid #dddddd1c;
+    text-align: right;
+}
+
+.night-mode .dashboard-table td {
+    border-color: #a1a1a133;
+    color: white;
+}
+
+.night-mode .dashboard-table tr:nth-child(even) {
+    background-color: #5f2f6364;
+}
+
+.night-mode .success-msg {
+    background-color: #1e3a2a;
+    color: #afd4ac;
+}
+
+/* --- Admin Forms (add-update) --- */
+.add-main,
+.update-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.breadcrumb {
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    color: #777;
+    padding: 0 10px;
+}
+
+.breadcrumb a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.breadcrumb a:hover {
+    color: rgb(183, 120, 217);
+    text-decoration: underline;
+}
+
+.breadcrumb .separator {
+    color: #ccc;
+    font-size: 0.9rem;
+    font-weight: bold;
+    user-select: none;
+}
+
+.breadcrumb .current-page {
+    color: #444;
+    font-weight: 500;
+}
+
+
+.admin-container {
+    width: 90%;
+    max-width: 1200px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    direction: rtl;
+}
+
+.admin-container h2 {
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--light-bg);
+    padding-bottom: 10px;
+}
+
+.admin-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-container label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+    display: block;
+}
+
+
+
+.admin-container input[type="text"],
+.admin-container input[type="file"],
+.admin-container textarea,
+.admin-container select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: #fcfcfc;
+}
+
+.admin-container textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.admin-container hr {
+    border: 0;
+    border-top: 1px solid var(--light-bg);
+    margin: 20px 0;
+}
+
+.admin-container h3 {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.admin-container .btn-main {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.admin-container .btn-main:hover {
+    background-color: var(--dark-bg);
+}
+
+
+/* --- Night Mode Admin Forms --- */
+
+.night-mode .breadcrumb {
+    color: rgba(255, 255, 255, 0.64);
+}
+
+.night-mode .breadcrumb a {
+    color: var(--light-bg);
+}
+
+.night-mode .breadcrumb a:hover {
+    color: rgb(183, 120, 217);
+}
+
+.night-mode .breadcrumb .current-page {
+    color: #eee;
+}
+
+.night-mode .admin-container {
+    background-color: var(--dark-bg);
+    color: var(--light-bg) !important;
+}
+
+.night-mode .admin-container label,
+.night-mode .admin-container h3 {
+    color: #ddd;
+}
+
+
+.night-mode .admin-container input,
+.night-mode .admin-container textarea,
+.night-mode .admin-container select {
+    background-color: #4f2c5c;
+    color: white;
+    border-color: #ffffff2b;
+}
+
+.night-mode .admin-container .btn-main:hover {
+    background-color: rgb(132, 90, 141);
+}
